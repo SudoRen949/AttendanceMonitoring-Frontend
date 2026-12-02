@@ -77,6 +77,8 @@ async function loadAttendanceList()
 	const studentAttendanceData = ( await studentAttendanceResult.text() ).split(',');
 	if ( studentAttendanceData.length === 0 ) return;
 
+	// display student attendance history
+
 	let lastRecordList = '', attendanceCount = 0;
 
 	Array.from(letters).forEach((letter, charIndex) => {
