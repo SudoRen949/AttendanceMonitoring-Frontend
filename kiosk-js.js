@@ -86,7 +86,7 @@ async function loadAttendanceList()
 	Array.from(letters).forEach((letter, charIndex) => {
 		studentAttendanceData.forEach((student, studentIndex) => {
 			const data = student.split('-');
-			const hasTime = ( data.length > 2 );
+			const isPresent = ( data.length > 2 );
 			if ( data[0][0] != letter || lastRecordList.includes(data[0]) ) return;
 			lastRecordList += `
 				<tr>
@@ -94,8 +94,8 @@ async function loadAttendanceList()
 					<td>${ data[1] }</td>
 					<td>${ sectionSelect.value }</td>
 					<td>${ subjectSelect.value }</td>
-					<td>${ ( hasTime ) ? data[2].split('|')[1] : "--" } ${ ( hasTime ) ? data[2].split('|')[2] : "--" }</td>
-					<td class="${ ( hasTime ) ? "present" : "absent" }">${ ( hasTime ) ? "&#10004;" : "&#10005;" }</td>
+					<td>${ ( isPresent ) ? data[2].split('|')[1] : "--" } ${ ( isPresent ) ? data[2].split('|')[2] : "--" }</td>
+					<td class="${ ( isPresent ) ? "present" : "absent" }">${ ( isPresent ) ? "&#10004;" : "&#10005;" }</td>
 				</tr>
 			`;
 			if ( hasTime ) attendanceCount++;
