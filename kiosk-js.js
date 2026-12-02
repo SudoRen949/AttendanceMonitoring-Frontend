@@ -82,7 +82,7 @@ async function loadAttendanceList()
 	// display student attendance history
 
 	let lastRecordList = '', attendanceCount = 0;
-
+// hi
 	Array.from(letters).forEach((letter, charIndex) => {
 		enrolledStudentsData.forEach((student, studentIndex) => {
 			const data = student.split('-');
