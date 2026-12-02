@@ -88,8 +88,8 @@ async function loadAttendanceList()
 			if ( data[0][0] != letter || lastRecordList.includes(data[0]) ) return;
 			lastRecordList += `
 				<tr>
-					<td>${ dat[0] }</td>
-					<td>${ dat[1] }</td>
+					<td>${ data[0] }</td>
+					<td>${ data[1] }</td>
 					<td>${ sectionSelect.value }</td>
 					<td>${ subjectSelect.value }</td>
 					<td>${ ( hasTime ) ? data[2].split('|')[1] : "--" } ${ ( hasTime ) ? data[2].split('|')[2] : "--" }</td>
