@@ -113,12 +113,12 @@ async function loadSections()
 	const schedulesData = await schedulesResult.json();
 	if ( Object.keys(schedulesData).length === 0 ) return;
 
+	let schedules = "";
 	const days = [ "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday" ];
 
 	Object.entries(schedulesData).forEach(([key, value]) => {
 		if ( key == "zNames" ) return;
 		const schedule = value.split(" | ");
-		let schedules = "";
 		schedule.forEach((s, index) => {
 			if ( index == schedule.length - 1 ) return;
 			let scheduleTime = "";
