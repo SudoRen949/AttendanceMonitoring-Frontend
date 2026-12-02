@@ -244,7 +244,7 @@ setInterval(async () =>
 
 	if ( Object.keys(studentAttendanceData).length > 10 ) {
 		Object.entries(studentAttendanceData).forEach(([key1, value1], index1) => {
-			if ( index1 == 9 ) return;
+			if ( index1 > 9 ) return;
 			Object.entries(value1).forEach(([key2, value2], index2) => {
 				Object.entries(value2).forEach(([key3, value3], index3) => {
 					await fetch(`${ url }/zAttendanceHistory/${ key1 }/${ key2 }/${ key3 }`, {
