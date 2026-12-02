@@ -233,7 +233,7 @@ emailButton.addEventListener("click", async () =>
 				companyName1: "Attendance Monitoring",
 				companyName2: "Attendance Monitoring",
 				companyName3: "Attendance Monitoring",
-				subject: "Here is electronically generated attendance report.",
+				subject: "Here's the electronically generated attendance report.",
 				body: `<a href="https://amsys.wasmer.app/?sec=${ sectionSelect.value }&sub=${ subjectSelect.value }&dt=${ studentAttendanceDate.value }">Click this link</a>`
 			}
 		})
