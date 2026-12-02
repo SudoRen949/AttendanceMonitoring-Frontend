@@ -126,7 +126,7 @@ async function loadSections()
 			if ( index == schedule.length - 1 ) return;
 			const scheduleData = s.split(',');
 			days.forEach((day, index) => {
-				if ( scheduleData[0] == day[0] || ( index == 3 && scheduleData[0] == `${ days[index][0] }${ day[index][1] }` ) )
+				if ( scheduleData[0] == day[0] || ( index == 3 && scheduleData[0] == `${ days[index][0] }${ days[index][1] }` ) )
 					scheduleTime += `${ day }`;
 			});
 			const room = ( scheduleData[6] == "NULL" ) ? '' : `Room ${ scheduleData[6] }`;
