@@ -86,7 +86,7 @@ async function loadAttendanceList()
 	Array.from(letters).forEach((letter, charIndex) => {
 		enrolledStudentsData.forEach((student, studentIndex) => {
 			const data = student.split('-');
-			const isPresent = studentAttendanceData.includes(student);
+			const isPresent = studentAttendanceData.indexOf(student) != -1;
 			const itsAttendance = studentAttendanceData[studentAttendanceData.indexOf(student)];
 			if ( data[0][0] != letter ) return;
 			lastRecordList += `
