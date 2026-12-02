@@ -8,11 +8,12 @@ let selectedSection, selectedSubject;
 const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"; //< used for sorting
 const url = "https://amsys-3.vercel.app/api";
 
-console.log("BUY ME A NESCAFE! ;D");
+console.log("BUY ME NESCAFE! ;D");
 
 const QRBox = document.getElementById("qrBox");
 const pinInput = document.getElementById("pinInput");
 const pinKeypad = document.getElementById("pinKeypad");
+const emailButton = document.getElementById("emailSend");
 const recordsList = document.getElementById("recordsList");
 const scheduleList = document.getElementById("scheduleList");
 const pinLoginForm = document.getElementById("pinLoginForm");
@@ -24,9 +25,10 @@ const sectionSelected = document.getElementById("sectionSelected");
 const attendanceRecordsCount = document.getElementById("attendanceRecords");
 const studentAttendanceDate = document.getElementById("studentAttendanceDate");
 
-let localNewDate = new Date();
-let localDate = new Date(localNewDate.getTime() - localNewDate.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-let automaticLogoutTimer = null;
+var localNewDate = new Date();
+var localDate = new Date(localNewDate.getTime() - localNewDate.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+var automaticLogoutTimer = null;
+var facultyEmail = null;
 
 studentAttendanceDate.value = localDate;
 
@@ -169,8 +171,10 @@ pinLoginForm.addEventListener("submit", async (e) =>
 			body: pin
 		});
 		if ( !response.ok ) throw new Error("Invalid PIN. Please try again.");
+		const data = await response.json();
 		document.getElementById("loginScreen").hidden = true;
 		document.getElementById("dashboard").hidden = false;
+		facultyEmail = data.email;
 	} catch (error) {
 		errorMessage.textContent = error.message || "Login failed. Please try again.";
 		errorMessage.hidden = false;
@@ -179,6 +183,7 @@ pinLoginForm.addEventListener("submit", async (e) =>
 
 logoutButton.addEventListener("click", () =>
 {
+	facultyEmail = null;
 	sectionSelect.value = "";
 	subjectSelect.value = "";
 	recordsList.innerText = "";
@@ -188,11 +193,13 @@ logoutButton.addEventListener("click", () =>
 	document.getElementById("pinInput").value = '';
 });
 
-pinInput.addEventListener("focus", () => {
+pinInput.addEventListener("focus", () => 
+{
     pinKeypad.hidden = false;
 });
 
-pinKeypad.addEventListener("click", (event) => {
+pinKeypad.addEventListener("click", (event) => 
+{
     const button = event.target.closest("button[data-key]");
     if (!button) return
     const key = button.dataset.key;
@@ -203,6 +210,33 @@ pinKeypad.addEventListener("click", (event) => {
     pinInput.dispatchEvent(new Event("input", { bubbles: true }));
 });
 
+emailButton.addEventListener("clicked", async () => 
+{
+	const emailResponse = await fetch(`${ url }/email/send`);
+	if ( !emailResponse.ok ) return;
+	const emailData = await emailResponse.json();
+	
+	await fetch("https://api.emailjs.com/api/v1.0/email/send", {
+		method: "POST",
+		headers: { "Content-Type": "application/json" },
+		body: JSON.stringify({
+			service_id: emailData.sid,
+			template_id: emailData.tid,
+			user_id: emailData.uid,
+			template_params: {
+				email: "catucod.renatojr@gmail.com", //< change this
+				fromEmail: "rentechnologies@charchar-company.com",
+				emailTitle: `Attendance of ${ studentAttendanceDate.value }`,
+				companyName1: "Attendance Monitoring",
+				companyName2: "Attendance Monitoring",
+				companyName3: "Attendance Monitoring",
+				subject: "Here is electronically generated attendance report.",
+				body: `<a href="https://amsys.wasmer.app/?sec=${ sectionSelect.value }&sub=${ subjectSelect.value }&dt=${ studentAttendanceDate.value }">Click this link</a>`
+			}
+		})
+	})
+});
+
 // Schedulers -----------------------------------------------------------------------------------------------------------------
 
 setInterval(async () =>
@@ -210,10 +244,7 @@ setInterval(async () =>
 	loadSections();
 	loadAttendanceList();
 	
-	if ( recordListUnformatted.length == 0 || 
-		 QRBox.textContent != "" || 
-		 attendanceRecordsCount.textContent == "0"
-	) return;
+	if ( QRBox.textContent != "" || attendanceRecordsCount.textContent == "0" ) return;
 	
 	const qrGeneratorResponse = await fetch(`https://api.tinyqrc.com/v1/qr?data=https://amsys.wasmer.app/?sec=${ sectionSelect.value }&sub=${ subjectSelect.value }&dt=${ studentAttendanceDate.value }`);
 	if ( !qrGeneratorResponse.ok ) return;
@@ -243,10 +274,10 @@ setInterval(async () =>
 	// save the last 10 attendance to the history
 
 	if ( Object.keys(studentAttendanceData).length > 10 ) {
-		Object.entries(studentAttendanceData).forEach(([key1, value1], index1) => {
+		Object.entries(studentAttendanceData).forEach(async ([key1, value1], index1) => {
 			if ( index1 > 9 ) return;
 			Object.entries(value1).forEach(([key2, value2], index2) => {
-				Object.entries(value2).forEach(([key3, value3], index3) => {
+				Object.entries(value2).forEach(async ([key3, value3], index3) => {
 					await fetch(`${ url }/zAttendanceHistory/${ key1 }/${ key2 }/${ key3 }`, {
 						method: "PUT",
 						headers: { "Content-Type": "text/plain" },
