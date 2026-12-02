@@ -109,7 +109,7 @@ async function loadSections()
 	if ( sectionSelect.value == "" ) return;
 	
 	const schedulesResult = await fetch(`${ url }/${ sectionSelect.value }`);
-	if ( !result.ok ) return;
+	if ( !schedulesResult.ok ) return;
 	const schedulesData = await schedulesResult.json();
 	if ( Object.keys(schedulesData).length === 0 ) return;
 
