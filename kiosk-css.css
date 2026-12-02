@@ -97,7 +97,10 @@ header p {
 	white-space: nowrap;
 }
 
-.content { padding: 26px 30px; }
+.content {
+	padding: 26px 30px;
+	padding-bottom: 200px;
+}
 
 .summary {
 	display: grid;

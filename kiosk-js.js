@@ -34,8 +34,6 @@ studentAttendanceDate.value = localDate;
 
 function updateDateAndTime()
 {
-	// const newDate = new Date();
-	// attendanceDate.innerText = new Date(newDate.getTime() - newDate.getTimezoneOffset() * 60000).toDateString();
 	attendanceDate.innerText = new Date().toDateString();
 }
 
@@ -61,114 +59,85 @@ async function loadAttendanceList()
 		clearThings();
 		return;
 	}
+	
 	// load enrolled students
-	const r = await fetch(`${url}/${sectionSelect.value}/zNames`);
-	if ( !r.ok ) {
-		clearThings();
-		return;
-	}
-	const d = await r.text();
-	if ( d.length == 0 ) return;
-	const enrolledStudent = d.split(',');
+	
+	const enrolledStudentsResult = await fetch(`${ url }/${ sectionSelect.value }/zNames`);
+	if ( !enrolledStudentsResult.ok ) { clearThings(); return; }
+	const enrolledStudentsData = ( await enrolledStudentsResult.text() ).split(',');
+	if ( enrolledStudentsData.length === 0 ) return;
+	
 	// load student attendance
-	recordListUnformatted = "";
-	const result = await fetch(`${url}/zAttendance/${studentAttendanceDate.value}/${sectionSelect.value}/${subjectSelect.value}`);
-	if ( !result.ok ) {
-		clearThings();
-		clearRecordedList();
-		return;
+	
+	let studentAttendanceResult = await fetch(`${ url }/zAttendance/${ studentAttendanceDate.value }/${ sectionSelect.value }/${ subjectSelect.value }`);
+	if ( !studentAttendanceResult.ok ) { //< load attendance history if it couldn't find one.
+		studentAttendanceResult = await fetch(`${ url }/zAttendanceHistory/${ studentAttendanceDate.value }/${ sectionSelect.value }/${ subjectSelect.value }`);
+		if ( !studentAttendanceResult.ok ) { clearThings(); clearRecordedList(); return; } //< if again couldn't find one, then return
 	}
-	const data = await result.text();
-	if ( data.length == 0 ) return;
-	let previousRecordList = "", recordsLength = 0;
-	let markArray = [];
-	const newData = data.split(',');
-	// "newData" only has the student that is present, might as well add those who aren't ;D
-	for ( let es of enrolledStudent ) {
-		if ( !newData.includes(es) ) {
-			newData.push(es)
-		}
-	}
-	for ( let i = 0; i < letters.length; ++i ) {
-		newData.forEach((nd) => {
-			const dat = nd.split('-');
-			if ( dat[0][0] != letters[i] || previousRecordList.includes(dat[0]) ) return;
-			previousRecordList += `
+	const studentAttendanceData = ( await studentAttendanceResult.text() ).split(',');
+	if ( studentAttendanceData.length === 0 ) return;
+
+	let lastRecordList = '', attendanceCount = 0;
+
+	Array.from(letter).forEach((character, charIndex) => {
+		studentAttendanceData.forEach((student, studentIndex) => {
+			const data = student.split('-');
+			const hasTime = ( data.length > 2 );
+			if ( data[0][0] != character || lastRecordList.includes(data[0]) ) return;
+			lastRecordList += `
 				<tr>
 					<td>${ dat[0] }</td>
 					<td>${ dat[1] }</td>
 					<td>${ sectionSelect.value }</td>
 					<td>${ subjectSelect.value }</td>
-					<td>${ ( dat.length > 2 ) ? dat[2].split('|')[1] : "--" } ${ ( dat.length > 2 ) ? dat[2].split('|')[2] : "--" }</td>
-					<td class="${ ( dat.length > 2 ) ? "present" : "absent" }">${ ( dat.length > 2 ) ? "&#10004;" : "&#10005;" }</td>
+					<td>${ ( hasTime ) ? data[2].split('|')[1] : "--" } ${ ( hasTime ) ? data[2].split('|')[2] : "--" }</td>
+					<td class="${ ( hasTime ) ? "present" : "absent" }">${ ( hasTime ) ? "&#10004;" : "&#10005;" }</td>
 				</tr>
 			`;
-			// creates a new recorded list for present & absent students
-			const aa = ( dat.length > 2 ) ? dat[2].split('|')[1] : "xx";
-			const bb = ( dat.length > 2 ) ? dat[2].split('|')[2] : "xx";
-			if ( recordListUnformatted.length != 0 ) recordListUnformatted += ',';
-			recordListUnformatted += dat[0] + '-' + dat[1] + '-' + sectionSelect.value + '-' + subjectSelect.value + '-' + `Time:-` + aa + ' ' + bb;
-			recordsLength++;
+			if ( hasTime ) attendanceCount++;
 		});
-		// for ( let j = 0; j < newData.length; ++j ) {	
-		// }
-	}
-	recordListUnformatted += `,CPE_${ sectionSelect.value },` + 'Computer Engineering Office,' + `${ subjectSelect.value },` + `${ selectedSchedule }`;
-	recordsList.innerHTML = previousRecordList;
-	attendanceRecords.innerText = recordsLength;
+	});
+
+	recordsList.innerHTML = lastRecordList;
+	attendanceRecords.innerText = `${ attendanceCount }/${ enrolledStudentsData.length }`;
 }
 
 async function loadSections()
-{
-	let schedules = "";
+{	
 	sectionSelected.innerText = ( sectionSelect.value == "" ) ? "N/A" : sectionSelect.value;
+	
 	if ( sectionSelect.value == "" ) return;
-	const result = await fetch(`${url}/${sectionSelect.value}`);
+	
+	const schedulesResult = await fetch(`${ url }/${ sectionSelect.value }`);
 	if ( !result.ok ) return;
-	const data = await result.json();
-	const [ year, month, day ] = studentAttendanceDate.value.split('-').map(Number);
-	const date = new Date(year, month - 1, day);
-	// const formattedDate = new Intl.DateTimeFormat("en-PH", { weekday: 'long' }).format(date);
-	let st = "", sn = "";
-	Object.entries(data).forEach(([key, value]) => {
+	const schedulesData = await schedulesResult.json();
+	if ( Object.keys(schedulesData).length === 0 ) return;
+
+	let scheduleTime = "", schedules = "";
+	const days = [ "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday" ];
+
+	Object.entries(schedulesData).forEach(([key, value]) => {
 		if ( key == "zNames" ) return;
-		let scheduleTime = "";
 		const schedule = value.split(" | ");
-		const days = [ "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday" ];
-		for ( let i = 0; i < schedule.length - 1; ++i ) {
-			const scheduleData = schedule[i].split(',');
-			if ( st.length > 0 && key == subjectSelect.value ) st += '|';
-			for ( let j = 0; j < days.length; ++j ) {
-				if ( scheduleData[0] == days[j][0] || ( j == 3 && scheduleData[0] == `${days[j][0]}${days[j][1]}` ) ) {
-					scheduleTime += `${days[j]}`;
-					if ( key == subjectSelect.value ) st += `${days[j]}`;
-					break;
-				}
-			}
-			let room = ( scheduleData[6] == "NULL" ) ? '' : `Room ${scheduleData[6]}`;
-			scheduleTime += ` ${scheduleData[1]} ${scheduleData[2]} ${scheduleData[3]} ${scheduleData[4]} ${scheduleData[5]} ` + room + "<br/>";
-			if ( key == subjectSelect.value ) st += ` ${scheduleData[1]} ${scheduleData[2]} to ${scheduleData[4]} ${scheduleData[5]}|` + room;
-		}
+		schedule.forEach((s, index) => {
+			if ( index == schedule.length - 1 ) return;
+			const scheduleData = s.split(',');
+			days.forEach((day, index) => {
+				if ( scheduleData[0] == day[0] || ( index == 3 && scheduleData[0] == `${ day[0] }${ day[1] }` ) )
+					scheduleTime += `${ day }`;
+			});
+			const room = ( scheduleData[6] == "NULL" ) ? '' : `Room ${ scheduleData[6] }`;
+			scheduleTime += ` ${ scheduleData[1] } ${ scheduleData[2] } ${ scheduleData[3] } ${ scheduleData[4] } ${ scheduleData[5] } ${ room } <br/>`;
+		});
 		schedules += `
 			<div class="schedule-item">
-				<div><strong>${key.toUpperCase()}</strong><small>${schedule[schedule.length-1]}</small></div>
-				<div class="schedule-time">${scheduleTime}</div>
+				<div><strong>${ key.toUpperCase() }</strong><small>${ schedule[schedule.length-1] }</small></div>
+				<div class="schedule-time">${ scheduleTime }</div>
 			</div>
 		`;
-		if ( key == subjectSelect.value ) sn = schedule[schedule.length-1];
 	});
+	
 	scheduleList.innerHTML = schedules;
-	selectedSchedule = st + `|${sn}`;
-}
-
-async function clearRecordedList()
-{
-	recordListUnformatted = "";
-	await fetch(`${ url }/zQRInformation`, {
-		method: "PUT",
-		headers: { "Content-Type": "text/plain" },
-		body: ""
-	});
 }
 
 // Events --------------------------------------------------------------------------------------------------------------------
@@ -177,13 +146,11 @@ sectionSelect.addEventListener("change", async () =>
 {
 	scheduleList.innerText = "Your class schedule will appear here.";
 	recordsList.innerHTML = "<tr><td>Student attendance record can be viewed here.</td></tr>";
-	clearRecordedList();
 });
 
 subjectSelect.addEventListener("change", async () =>
 {
 	recordsList.innerHTML = "<tr><td>Student attendance record can be viewed here.</td></tr>";
-	clearRecordedList();
 });
 
 pinLoginForm.addEventListener("submit", async (e) =>
@@ -209,13 +176,13 @@ pinLoginForm.addEventListener("submit", async (e) =>
 
 logoutButton.addEventListener("click", () =>
 {
-	document.getElementById("loginScreen").hidden = false;
-	document.getElementById("dashboard").hidden = true;
-	document.getElementById("pinInput").value = '';
 	sectionSelect.value = "";
 	subjectSelect.value = "";
 	recordsList.innerText = "";
 	scheduleList.innerText = "";
+	document.getElementById("loginScreen").hidden = false;
+	document.getElementById("dashboard").hidden = true;
+	document.getElementById("pinInput").value = '';
 });
 
 pinInput.addEventListener("focus", () => {
@@ -233,25 +200,24 @@ pinKeypad.addEventListener("click", (event) => {
     pinInput.dispatchEvent(new Event("input", { bubbles: true }));
 });
 
-// Schedules -----------------------------------------------------------------------------------------------------------------
+// Schedulers -----------------------------------------------------------------------------------------------------------------
 
 setInterval(async () =>
 {
 	loadSections();
 	loadAttendanceList();
-	// generate qr-code
-	if ( recordListUnformatted.length == 0 || QRBox.textContent != "" || attendanceRecordsCount.textContent == "0" ) return;
-	randomNumber = parseInt( ( Math.random() % 100 ) * 100000 );
-	const response = await fetch(`https://api.tinyqrc.com/v1/qr?data=https://amsys.wasmer.app/?id=${randomNumber}`);
-	await fetch(`${ url }/zQRInformation`, {
-		method: "PUT",
-		headers: { "Content-Type": "text/plain" },
-		body: recordListUnformatted
-	});
-	if ( response.status != 200 ) return;
-	const QRData = await response.text();
-	if ( QRData.length == 0 ) return;
-	QRBox.innerHTML = QRData;
+	
+	if ( recordListUnformatted.length == 0 || 
+		 QRBox.textContent != "" || 
+		 attendanceRecordsCount.textContent == "0"
+	) return;
+	
+	const qrGeneratorResponse = await fetch(`https://api.tinyqrc.com/v1/qr?data=https://amsys.wasmer.app/?sec=${ sectionSelect.value }&sub=${ subjectSelect.value }&dt=${ studentAttendanceDate.value }`);
+	if ( !qrGeneratorResponse.ok ) return;
+	const qrGeneratorData = await qrGeneratorResponse.text();
+	if ( qrGeneratorData.length === 0 ) return;
+	
+	QRBox.innerHTML = qrGeneratorData;
 }, 2 * 1000);
 
 setInterval(() =>
