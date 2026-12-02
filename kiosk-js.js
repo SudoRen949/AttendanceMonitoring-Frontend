@@ -1,14 +1,14 @@
 // Webapp
 
-let randomNumber = 0;
-let selectedSchedule = "";
-let recordListUnformatted = "";
-let selectedSection, selectedSubject;
+// let randomNumber = 0;
+// let selectedSchedule = "";
+// let recordListUnformatted = "";
+// let selectedSection, selectedSubject;
 
 const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"; //< used for sorting
 const url = "https://amsys-3.vercel.app/api";
 
-console.log("BUY ME NESCAFE! ;D");
+console.log("PALITI KOG KAPE BAI! ;D");
 
 const QRBox = document.getElementById("qrBox");
 const pinInput = document.getElementById("pinInput");
