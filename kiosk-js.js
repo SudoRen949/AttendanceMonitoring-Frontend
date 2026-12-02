@@ -72,7 +72,7 @@ async function loadAttendanceList()
 	let studentAttendanceResult = await fetch(`${ url }/zAttendance/${ studentAttendanceDate.value }/${ sectionSelect.value }/${ subjectSelect.value }`);
 	if ( !studentAttendanceResult.ok ) { //< load attendance history if it couldn't find one.
 		studentAttendanceResult = await fetch(`${ url }/zAttendanceHistory/${ studentAttendanceDate.value }/${ sectionSelect.value }/${ subjectSelect.value }`);
-		if ( !studentAttendanceResult.ok ) { clearThings(); clearRecordedList(); return; } //< if again couldn't find one, then return
+		if ( !studentAttendanceResult.ok ) { clearThings(); return; } //< if again couldn't find one, then return
 	}
 	const studentAttendanceData = ( await studentAttendanceResult.text() ).split(',');
 	if ( studentAttendanceData.length === 0 ) return;
@@ -230,6 +230,34 @@ setInterval(() =>
 	studentAttendanceDate.value = localDate;
 	updateDateAndTime();
 }, 5 * 60 * 1000);
+
+setInterval(async () => 
+{
+	// load attendance list
+
+	let studentAttendanceResult = await fetch(`${ url }/zAttendance`);
+	if ( !studentAttendanceResult.ok ) return;
+	const studentAttendanceData = await studentAttendanceResult.json();
+	if ( Object.keys(studentAttendanceData).length === 0 ) return;
+
+	// save the last 10 attendance to the history
+
+	if ( Object.keys(studentAttendanceData).length > 10 ) {
+		Object.entries(studentAttendanceData).forEach(([key1, value1], index1) => {
+			if ( index1 == 9 ) return;
+			Object.entries(value1).forEach(([key2, value2], index2) => {
+				Object.entries(value2).forEach(([key3, value3], index3) => {
+					await fetch(`${ url }/zAttendanceHistory/${ key1 }/${ key2 }/${ key3 }`, {
+						method: "PUT",
+						headers: { "Content-Type": "text/plain" },
+						body: value3
+					});
+				});
+			});
+			await fetch(`${ url }/zAttendance/${ key1 }`, { method: "DELETE" });
+		});
+	}
+}, 1 * 3600 * 1000);
 
 [ "pointerdown", "touchstart", "keydown" ].forEach((event) => {
 	document.addEventListener(event, resetTimer, { passive: true });
