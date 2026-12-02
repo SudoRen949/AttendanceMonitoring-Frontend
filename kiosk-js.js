@@ -98,7 +98,7 @@ async function loadAttendanceList()
 					<td class="${ ( isPresent ) ? "present" : "absent" }">${ ( isPresent ) ? "&#10004;" : "&#10005;" }</td>
 				</tr>
 			`;
-			if ( hasTime ) attendanceCount++;
+			if ( isPresent ) attendanceCount++;
 		});
 	});
 
