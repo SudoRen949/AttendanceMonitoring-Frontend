@@ -215,6 +215,11 @@ pinKeypad.addEventListener("click", (event) =>
 
 emailButton.addEventListener("click", async () => 
 {
+	if ( sectionSelect.value == "" || subjectSelect.value == "" ) {
+		alert("You need to select your class section & subject");
+		return;
+	}
+
 	const emailResponse = await fetch(`${ url }/email/send`);
 	if ( !emailResponse.ok ) return;
 	const emailData = await emailResponse.json();
@@ -227,7 +232,7 @@ emailButton.addEventListener("click", async () =>
 			template_id: emailData.tid,
 			user_id: emailData.uid,
 			template_params: {
-				email: "catucod.renatojr@gmail.com", //< change this
+				email: facultyEmail,
 				fromEmail: "rentechnologies@charchar-company.com",
 				emailTitle: `Attendance of ${ studentAttendanceDate.value }`,
 				companyName1: "Attendance Monitoring",
