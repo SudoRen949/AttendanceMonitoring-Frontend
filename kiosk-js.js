@@ -242,6 +242,11 @@ emailButton.addEventListener("click", async () =>
 	alert("The attendance report has been sent to your email.");
 });
 
+[ "pointerdown", "touchstart", "keydown" ].forEach((event) => 
+{
+	document.addEventListener(event, resetTimer, { passive: true });
+});
+
 // Schedulers -----------------------------------------------------------------------------------------------------------------
 
 setInterval(async () =>
@@ -294,10 +299,6 @@ setInterval(async () =>
 		});
 	}
 }, 1 * 3600 * 1000);
-
-[ "pointerdown", "touchstart", "keydown" ].forEach((event) => {
-	document.addEventListener(event, resetTimer, { passive: true });
-});
 
 // Callbacks --------------------------------------------------------------------------------------------------------------
 
