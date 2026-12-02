@@ -120,7 +120,7 @@ async function loadSections()
 		if ( key == "zNames" ) return;
 		const schedule = value.split(" | ");
 		schedule.forEach((s, index) => {
-			if ( index == schedule.length - 1 ) return;
+			if ( index == schedule.length ) return;
 			const scheduleData = s.split(',');
 			days.forEach((day, index) => {
 				if ( scheduleData[0] == day[0] || ( index == 3 && scheduleData[0] == `${ day[0] }${ day[1] }` ) )
