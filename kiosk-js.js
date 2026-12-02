@@ -261,7 +261,9 @@ setInterval(async () =>
 	
 	if ( QRBox.textContent != "" || attendanceRecordsCount.textContent == "0" ) return;
 	
-	const qrGeneratorResponse = await fetch(`https://api.tinyqrc.com/v1/qr?data=https://amsys.wasmer.app/?sec=${ sectionSelect.value }&sub=${ subjectSelect.value }&dt=${ studentAttendanceDate.value }`);
+	let encodedURL = encodeURIComponent(`https://amsys.wasmer.app/?sec=${ sectionSelect.value }&sub=${ subjectSelect.value }&dt=${ studentAttendanceDate.value }`);
+
+	const qrGeneratorResponse = await fetch(`https://api.tinyqrc.com/v1/qr?data=${ encodedURL }`);
 	if ( !qrGeneratorResponse.ok ) return;
 	const qrGeneratorData = await qrGeneratorResponse.text();
 	if ( qrGeneratorData.length === 0 ) return;
