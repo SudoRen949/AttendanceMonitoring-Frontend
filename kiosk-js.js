@@ -1,10 +1,5 @@
 // Webapp
 
-// let randomNumber = 0;
-// let selectedSchedule = "";
-// let recordListUnformatted = "";
-// let selectedSection, selectedSubject;
-
 const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"; //< used for sorting
 const url = "https://amsys-3.vercel.app/api";
 
@@ -276,14 +271,6 @@ setInterval(async () =>
 	QRBox.innerHTML = qrGeneratorData;
 }, 2 * 1000);
 
-setInterval(() =>
-{
-	// localNewDate = new Date()
-	// localDate = new Date(localNewDate.getTime() - localNewDate.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-	// studentAttendanceDate.value = localDate;
-	updateDateAndTime();
-}, 5 * 60 * 1000);
-
 setInterval(async () => 
 {
 	// load attendance list
@@ -311,6 +298,8 @@ setInterval(async () =>
 		});
 	}
 }, 1 * 3600 * 1000);
+
+setInterval(updateDateAndTime, 5 * 60 * 1000);
 
 // Callbacks --------------------------------------------------------------------------------------------------------------
 
