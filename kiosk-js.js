@@ -237,7 +237,9 @@ emailButton.addEventListener("click", async () =>
 				body: `<a href="https://amsys.wasmer.app/?sec=${ sectionSelect.value }&sub=${ subjectSelect.value }&dt=${ studentAttendanceDate.value }">Click this link</a>`
 			}
 		})
-	})
+	});
+
+	alert("The attendance report has been sent to your email.");
 });
 
 // Schedulers -----------------------------------------------------------------------------------------------------------------
