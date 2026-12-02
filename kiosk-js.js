@@ -160,6 +160,9 @@ subjectSelect.addEventListener("change", async () =>
 
 pinLoginForm.addEventListener("submit", async (e) =>
 {
+	localNewDate = new Date();
+	localDate = new Date(localNewDate.getTime() - localNewDate.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+	studentAttendanceDate.value = localDate;
 	e.preventDefault();
 	const pin = document.getElementById("pinInput").value;
 	const errorMessage = document.getElementById("loginError");
@@ -210,7 +213,7 @@ pinKeypad.addEventListener("click", (event) =>
     pinInput.dispatchEvent(new Event("input", { bubbles: true }));
 });
 
-emailButton.addEventListener("clicked", async () => 
+emailButton.addEventListener("click", async () => 
 {
 	const emailResponse = await fetch(`${ url }/email/send`);
 	if ( !emailResponse.ok ) return;
@@ -256,9 +259,9 @@ setInterval(async () =>
 
 setInterval(() =>
 {
-	localNewDate = new Date()
-	localDate = new Date(localNewDate.getTime() - localNewDate.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-	studentAttendanceDate.value = localDate;
+	// localNewDate = new Date()
+	// localDate = new Date(localNewDate.getTime() - localNewDate.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+	// studentAttendanceDate.value = localDate;
 	updateDateAndTime();
 }, 5 * 60 * 1000);
 
