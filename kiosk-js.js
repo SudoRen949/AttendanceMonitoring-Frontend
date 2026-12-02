@@ -79,11 +79,11 @@ async function loadAttendanceList()
 
 	let lastRecordList = '', attendanceCount = 0;
 
-	Array.from(letter).forEach((character, charIndex) => {
+	Array.from(letters).forEach((letter, charIndex) => {
 		studentAttendanceData.forEach((student, studentIndex) => {
 			const data = student.split('-');
 			const hasTime = ( data.length > 2 );
-			if ( data[0][0] != character || lastRecordList.includes(data[0]) ) return;
+			if ( data[0][0] != letter || lastRecordList.includes(data[0]) ) return;
 			lastRecordList += `
 				<tr>
 					<td>${ dat[0] }</td>
