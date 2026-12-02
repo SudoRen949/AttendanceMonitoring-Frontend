@@ -119,9 +119,9 @@ async function loadSections()
 	Object.entries(schedulesData).forEach(([key, value]) => {
 		if ( key == "zNames" ) return;
 		const schedule = value.split(" | ");
+		let scheduleTime = "";
 		schedule.forEach((s, index) => {
 			if ( index == schedule.length - 1 ) return;
-			let scheduleTime = "";
 			const scheduleData = s.split(',');
 			days.forEach((day, index) => {
 				if ( scheduleData[0] == day[0] || ( index == 3 && scheduleData[0] == `${ day[0] }${ day[1] }` ) )
