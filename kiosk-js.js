@@ -82,24 +82,28 @@ async function loadAttendanceList()
 	// display student attendance history
 
 	let lastRecordList = '', attendanceCount = 0;
-// hi
-	Array.from(letters).forEach((letter, charIndex) => {
+
+	Array.from(letters).forEach(letter => {
 		enrolledStudentsData.forEach((student, studentIndex) => {
-			const data = student.split('-');
-			const isPresent = studentAttendanceData.indexOf(student) != -1;
-			const itsAttendance = studentAttendanceData[studentAttendanceData.indexOf(student)]?.split('-');
-			if ( data[0][0] != letter ) return;
+			const enrolledStudentData = student.split('-');
+			if ( enrolledStudentData[0][0] != letter ) return;
 			lastRecordList += `
 				<tr>
-					<td>${ data[0] }</td>
-					<td>${ data[1] }</td>
+					<td>${ enrolledStudentData[0] }</td>
+					<td>${ enrolledStudentData[1] }</td>
 					<td>${ sectionSelect.value }</td>
 					<td>${ subjectSelect.value }</td>
-					<td>${ ( isPresent ) ? itsAttendance[2].split('|')[1] : "--" } ${ ( isPresent ) ? itsAttendance[2].split('|')[2] : "--" }</td>
-					<td class="${ ( isPresent ) ? "present" : "absent" }">${ ( isPresent ) ? "&#10004;" : "&#10005;" }</td>
+					<td id="r${ studentIndex }-1">-- --</td>
+					<td id="r${ studentIndex }-2">&#10005;</td>
 				</tr>
 			`;
-			if ( isPresent ) attendanceCount++;
+			studentAttendanceData.forEach(studentAttendance => {
+				const attendanceData = studentAttendance.split('-');
+				if ( enrolledStudentData[0] !== attendanceData[0] ) return;
+				document.getElementById(`r${ studentIndex }-1`).innerText = `${ attendanceData[2].split('|')[1] } ${ attendanceData[2].split('|')[2] }`;
+				document.getElementById(`r${ studentIndex }-2`).innerText = `&#10004;`;
+				attendanceCount++;
+			});
 		});
 	});
 
