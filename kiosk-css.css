@@ -99,7 +99,7 @@ header p {
 
 .content {
 	padding: 26px 30px;
-	padding-bottom: 200px;
+	/* padding-bottom: 200px; */
 }
 
 .summary {
@@ -235,7 +235,10 @@ input { min-width: 180px; }
 
 .attendance-panel { margin-top: 18px; }
 
-.table-wrap { overflow-x: auto; }
+.table-wrap {
+	overflow-x: auto;
+	height: 350px;
+}
 
 table {
 	width: 100%;
