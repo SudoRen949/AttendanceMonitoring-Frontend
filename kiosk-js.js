@@ -94,9 +94,9 @@ async function loadAttendanceList()
 			`;
 			studentAttendanceData.forEach(studentAttendance => {
 				const attendanceData = studentAttendance.split('-');
-				if ( enrolledStudentData[0] !== attendanceData[0] ) return;
-				document.getElementById(`r${ studentIndex }-1`).innerText = `${ attendanceData[2].split('|')[1] } ${ attendanceData[2].split('|')[2] }`;
-				document.getElementById(`r${ studentIndex }-2`).innerText = `&#10004;`;
+				if ( enrolledStudentData[0] != attendanceData[0] ) return;
+				document.getElementById(`r${ studentIndex }-1`)?.innerText = `${ attendanceData[2].split('|')[1] } ${ attendanceData[2].split('|')[2] }`;
+				document.getElementById(`r${ studentIndex }-2`)?.innerText = `&#10004;`;
 				attendanceCount++;
 			});
 		});
