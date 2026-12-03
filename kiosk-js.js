@@ -115,11 +115,21 @@ async function loadAttendanceList()
 
 	// check every students attendance puts check mark if present
 
+	let studentAttendanceArray = [];
+
+	Array.from(letters).forEach(letter => {
+		studentAttendanceData.forEach(studentAttendance => {
+			const attendanceData = studentAttendance.split('-');
+			if ( attendanceData[0][0] != letter || studentAttendanceArray.includes(attendanceData[0]) ) return;
+			studentAttendanceArray.push(studentAttendance);
+		});
+	});
+
 	Array.from(letters).forEach(letter => {
 		enrolledStudentsData.forEach((student, studentIndex) => {
 			const enrolledStudentData = student.split('-');
 			if ( enrolledStudentData[0][0] != letter ) return;
-			studentAttendanceData.forEach(studentAttendance => {
+			studentAttendanceArray.forEach(studentAttendance => {
 				const attendanceData = studentAttendance.split('-');
 				if ( enrolledStudentData[0] != attendanceData[0] ) return;
 				const cellTime = document.getElementById(`r${ studentIndex }-1`);
