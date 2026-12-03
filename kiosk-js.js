@@ -89,7 +89,7 @@ async function loadAttendanceList()
 					<td>${ sectionSelect.value }</td>
 					<td>${ subjectSelect.value }</td>
 					<td id="r${ studentIndex }-1">-- --</td>
-					<td id="r${ studentIndex }-2">&#10005;</td>
+					<td id="r${ studentIndex }-2" class="absent">&#10005;</td>
 				</tr>
 			`;
 		});
@@ -110,7 +110,9 @@ async function loadAttendanceList()
 				const cellStatus = document.getElementById(`r${ studentIndex }-2`);
 				if ( !cellTime || !cellStatus ) return;
 				cellTime.innerText = `${ attendanceData[2].split('|')[1] } ${ attendanceData[2].split('|')[2] }`;
-				cellStatus.innerText = `&#10004;`;
+				cellStatus.innerHTML = "&#10004;";
+				cellStatus.classList.remove("absent");
+				cellStatus.classList.add("present");
 				attendanceCount++;
 			});
 		});
