@@ -120,7 +120,7 @@ async function loadAttendanceList()
 	Array.from(letters).forEach(letter => {
 		studentAttendanceData.forEach(studentAttendance => {
 			const attendanceData = studentAttendance.split('-');
-			if ( attendanceData[0][0] != letter || studentAttendanceArray.includes(attendanceData[0]) ) return;
+			if ( attendanceData[0][0] != letter || studentAttendanceArray.includes(studentAttendance) ) return;
 			studentAttendanceArray.push(studentAttendance);
 		});
 	});
