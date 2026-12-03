@@ -39,6 +39,7 @@ function clearThings()
 	QRBox.innerText = "";
 	recordsList.innerText = "";
 	attendanceRecordsCount.innerText = 0;
+	document.getElementById("recordsListHeader").innerText = "";
 }
 
 function resetTimer()
@@ -79,6 +80,17 @@ async function loadAttendanceList()
 	if ( studentAttendanceData.length === 0 ) return;
 
 	// display student attendance history
+
+	document.getElementById("recordsListHeader").innerHTML = `
+		<tr>
+			<th>Student</th>
+			<th>School ID</th>
+			<th>Section</th>
+			<th>Subject</th>
+			<th>Time</th>
+			<th>Status</th>
+		</tr>
+	`;
 
 	let lastRecordList = '', attendanceCount = 0;
 
