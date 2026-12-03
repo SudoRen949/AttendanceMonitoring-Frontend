@@ -135,10 +135,12 @@ async function loadAttendanceList()
 				const cellTime = document.getElementById(`r${ studentIndex }-1`);
 				const cellStatus = document.getElementById(`r${ studentIndex }-2`);
 				if ( !cellTime || !cellStatus ) return;
-				cellTime.innerText = `${ attendanceData[2]?.split('|')[1] } ${ attendanceData[2]?.split('|')[2] }`;
-				cellStatus.innerHTML = "&#10004;";
-				cellStatus.classList.remove("absent");
-				cellStatus.classList.add("present");
+				cellTime.innerText = `${ attendanceData[2]?.split('|')[1] ?? "--" } ${ attendanceData[2]?.split('|')[2] ?? "--" }`;
+				if ( attendanceData[2] !== undefined ) {
+					cellStatus.innerHTML = "&#10004;";
+					cellStatus.classList.remove("absent");
+					cellStatus.classList.add("present");
+				}
 			});
 		});
 	});
