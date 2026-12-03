@@ -141,7 +141,10 @@ async function loadSections()
 {	
 	sectionSelected.innerText = ( sectionSelect.value == "" ) ? "N/A" : sectionSelect.value;
 	
-	if ( sectionSelect.value == "" ) return;
+	if ( sectionSelect.value == "" ) {
+		scheduleList.innerText = "Your class schedule will appear here.";
+		return;
+	}
 	
 	const schedulesResult = await fetch(`${ url }/${ sectionSelect.value }`);
 	if ( !schedulesResult.ok ) return;
