@@ -72,7 +72,7 @@ async function loadAttendanceList()
 		studentAttendanceResult = await fetch(`${ url }/zAttendanceHistory/${ studentAttendanceDate.value }/${ sectionSelect.value }/${ subjectSelect.value }`);
 		if ( !studentAttendanceResult.ok ) { //< if again couldn't find one, then return
 			clearThings();
-			recordsList.innerHTML = `<tr><td style="width: 100%; text-align: center;">No attendance list yet</td></tr>`;
+			recordsList.innerHTML = `<tr><td style="width: 100%; text-align: center; font-size: 18px;">No attendance list yet</td></tr>`;
 			return;
 		}
 	}
