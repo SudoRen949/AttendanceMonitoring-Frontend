@@ -37,8 +37,8 @@ function updateDateAndTime()
 function clearThings()
 {
 	QRBox.innerText = "";
+	recordsList.innerText = "";
 	attendanceRecordsCount.innerText = 0;
-	recordsList.innerHTML = "<tr><td>Student attendance record can be viewed here.</td></tr>";
 }
 
 function resetTimer()
@@ -69,7 +69,11 @@ async function loadAttendanceList()
 	let studentAttendanceResult = await fetch(`${ url }/zAttendance/${ studentAttendanceDate.value }/${ sectionSelect.value }/${ subjectSelect.value }`);
 	if ( !studentAttendanceResult.ok ) { //< load attendance history if it couldn't find one.
 		studentAttendanceResult = await fetch(`${ url }/zAttendanceHistory/${ studentAttendanceDate.value }/${ sectionSelect.value }/${ subjectSelect.value }`);
-		if ( !studentAttendanceResult.ok ) { clearThings(); return; } //< if again couldn't find one, then return
+		if ( !studentAttendanceResult.ok ) { //< if again couldn't find one, then return
+			clearThings();
+			recordsList.innerHTML = `<tr><td style="width: 100%; text-align: center;">No attendance list yet</td></tr>`;
+			return;
+		}
 	}
 	const studentAttendanceData = ( await studentAttendanceResult.text() ).split(',');
 	if ( studentAttendanceData.length === 0 ) return;
