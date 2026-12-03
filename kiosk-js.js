@@ -92,6 +92,17 @@ async function loadAttendanceList()
 					<td id="r${ studentIndex }-2">&#10005;</td>
 				</tr>
 			`;
+		});
+	});
+
+	recordsList.innerHTML = lastRecordList;
+
+	// check every students attendance puts check mark if present
+
+	Array.from(letters).forEach(letter => {
+		enrolledStudentsData.forEach((student, studentIndex) => {
+			const enrolledStudentData = student.split('-');
+			if ( enrolledStudentData[0][0] != letter ) return;
 			studentAttendanceData.forEach(studentAttendance => {
 				const attendanceData = studentAttendance.split('-');
 				if ( enrolledStudentData[0] != attendanceData[0] ) return;
@@ -105,7 +116,6 @@ async function loadAttendanceList()
 		});
 	});
 
-	recordsList.innerHTML = lastRecordList;
 	attendanceRecords.innerText = `${ attendanceCount }/${ enrolledStudentsData.length }`;
 }
 
