@@ -115,7 +115,7 @@ async function loadAttendanceList()
 
 	// check every students attendance puts check mark if present
 
-	let studentAttendanceArray = [];
+	let studentAttendanceArray = [], absentCount = 0;
 
 	Array.from(letters).forEach(letter => {
 		studentAttendanceData.forEach(studentAttendance => {
@@ -140,12 +140,14 @@ async function loadAttendanceList()
 					cellStatus.innerHTML = "&#10004;";
 					cellStatus.classList.remove("absent");
 					cellStatus.classList.add("present");
+				} else {
+					absentCount++;
 				}
 			});
 		});
 	});
 
-	attendanceRecords.innerText = `${ studentAttendanceArray.length }/${ enrolledStudentsData.length }`;
+	attendanceRecords.innerText = `${ studentAttendanceArray.length - absentCount }/${ enrolledStudentsData.length }`;
 }
 
 async function loadSections()
