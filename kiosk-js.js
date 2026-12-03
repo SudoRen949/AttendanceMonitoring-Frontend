@@ -139,12 +139,11 @@ async function loadAttendanceList()
 				cellStatus.innerHTML = "&#10004;";
 				cellStatus.classList.remove("absent");
 				cellStatus.classList.add("present");
-				attendanceCount++;
 			});
 		});
 	});
 
-	attendanceRecords.innerText = `${ attendanceCount }/${ enrolledStudentsData.length }`;
+	attendanceRecords.innerText = `${ studentAttendanceArray.length }/${ enrolledStudentsData.length }`;
 }
 
 async function loadSections()
