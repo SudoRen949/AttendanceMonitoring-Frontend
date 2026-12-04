@@ -175,7 +175,7 @@ async function loadSections()
 			if ( index == schedule.length - 1 ) return;
 			const scheduleData = sched.split(',');
 			days.forEach(day => {
-				if ( scheduleData[0] == day[0] || scheduleData[0] == `${ days[3][0] }${ days[3][1] }` ) {
+				if ( scheduleData[0] == day[0] || scheduleData[0].indexOf(`${ days[3][0] }${ days[3][1] }`) != -1 ) {
 					scheduleTime += day;
 				}
 			});
