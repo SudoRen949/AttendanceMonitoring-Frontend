@@ -222,6 +222,7 @@ pinLoginForm.addEventListener("submit", async (e) =>
 		const data = await response.json();
 		document.getElementById("loginScreen").hidden = true;
 		document.getElementById("dashboard").hidden = false;
+		document.getElementById("user-name").innerText = data.teacher;
 		facultyEmail = data.email;
 	} catch (error) {
 		errorMessage.textContent = error.message || "Login failed. Please try again.";
@@ -239,6 +240,7 @@ logoutButton.addEventListener("click", () =>
 	document.getElementById("loginScreen").hidden = false;
 	document.getElementById("dashboard").hidden = true;
 	document.getElementById("pinInput").value = '';
+	document.getElementById("user-name").innerText = '';
 });
 
 pinInput.addEventListener("focus", () => 
