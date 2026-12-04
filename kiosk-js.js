@@ -306,7 +306,7 @@ setInterval(async () =>
 	loadSections();
 	loadAttendanceList();
 	
-	if ( QRBox.textContent != "" || attendanceRecordsCount.textContent == "0" ) return;
+	if ( QRBox.textContent.length > 0 ) return;
 	
 	let encodedURL = encodeURIComponent(`https://amsys.wasmer.app/?sec=${ sectionSelect.value }&sub=${ subjectSelect.value }&dt=${ studentAttendanceDate.value }`);
 
