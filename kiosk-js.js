@@ -176,7 +176,7 @@ async function loadSections()
 			const scheduleData = s.split(',');
 			days.forEach((day, index) => {
 				if ( scheduleData[0] == day[0] || ( index == 3 && scheduleData[0] == `${ days[index][0] }${ days[index][1] }` ) )
-					scheduleTime += `${ day }`;
+					scheduleTime = `${ day }`;
 			});
 			const room = ( scheduleData[6] == "NULL" ) ? '' : `Room ${ scheduleData[6] }`;
 			scheduleTime += ` ${ scheduleData[1] } ${ scheduleData[2] } ${ scheduleData[3] } ${ scheduleData[4] } ${ scheduleData[5] } ${ room } <br/>`;
