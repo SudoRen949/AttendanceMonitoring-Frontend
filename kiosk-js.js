@@ -34,9 +34,9 @@ function updateDateAndTime()
 	attendanceDate.innerText = new Date().toDateString();
 }
 
-function clearThings()
+function clearThings(clearQR)
 {
-	QRBox.innerText = "";
+	if ( clearQR ) QRBox.innerText = "";
 	recordsList.innerText = "";
 	attendanceRecordsCount.innerText = 0;
 	document.getElementById("recordsListHeader").innerText = "";
@@ -46,7 +46,7 @@ function resetTimer()
 {
 	if ( automaticLogoutTimer != null ) clearTimeout(automaticLogoutTimer);
 	automaticLogoutTimer = setTimeout(() => {
-		clearThings();
+		clearThings(true);
 		logoutButton.click();
 	}, 1 * 60 * 1000);
 }
@@ -54,14 +54,14 @@ function resetTimer()
 async function loadAttendanceList()
 {
 	if ( sectionSelect.value == "" || subjectSelect.value == "" ) {
-		clearThings();
+		clearThings(true);
 		return;
 	}
 	
 	// load enrolled students
 	
 	const enrolledStudentsResult = await fetch(`${ url }/${ sectionSelect.value }/zNames`);
-	if ( !enrolledStudentsResult.ok ) { clearThings(); return; }
+	if ( !enrolledStudentsResult.ok ) { clearThings(true); return; }
 	const enrolledStudentsData = ( await enrolledStudentsResult.text() ).split(',');
 	if ( enrolledStudentsData.length === 0 ) return;
 	
@@ -71,7 +71,7 @@ async function loadAttendanceList()
 	if ( !studentAttendanceResult.ok ) { //< load attendance history if it couldn't find one.
 		studentAttendanceResult = await fetch(`${ url }/zAttendanceHistory/${ studentAttendanceDate.value }/${ sectionSelect.value }/${ subjectSelect.value }`);
 		if ( !studentAttendanceResult.ok ) { //< if again couldn't find one, then return
-			clearThings();
+			clearThings(false);
 			recordsList.innerHTML = `<tr><td style="width: 100%; text-align: center; font-size: 18px;">No attendance list yet</td></tr>`;
 			return;
 		}
