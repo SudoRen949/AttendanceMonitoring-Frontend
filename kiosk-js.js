@@ -182,8 +182,8 @@ async function loadSections()
 					stopSearchingTheDay = true;
 				}
 			});
-			const room = ( scheduleData[6] == "NULL" ) ? '' : `Room ${ scheduleData[6] }`;
-			scheduleTime += ` ${ scheduleData[1] } ${ scheduleData[2] } ${ scheduleData[3] } ${ scheduleData[4] } ${ scheduleData[5] } ${ room } <br/>`;
+			const room = ( scheduleData[6] == "NULL" ) ? null : `Room ${ scheduleData[6] }`;
+			scheduleTime += ` ${ scheduleData[1] } ${ scheduleData[2] } ${ scheduleData[3] } ${ scheduleData[4] } ${ scheduleData[5] } ${ room?.replaceAll('_','-') } <br/>`;
 		});
 		schedules += `
 			<div class="schedule-item">
