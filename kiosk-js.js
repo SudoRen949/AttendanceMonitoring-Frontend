@@ -34,9 +34,9 @@ function updateDateAndTime()
 	attendanceDate.innerText = new Date().toDateString();
 }
 
-function clearThings(clearQR)
+function clearThings()
 {
-	if ( clearQR ) QRBox.innerText = "";
+	// if ( clearQR ) QRBox.innerText = "";
 	recordsList.innerText = "";
 	attendanceRecordsCount.innerText = 0;
 	document.getElementById("recordsListHeader").innerText = "";
@@ -46,7 +46,7 @@ function resetTimer()
 {
 	if ( automaticLogoutTimer != null ) clearTimeout(automaticLogoutTimer);
 	automaticLogoutTimer = setTimeout(() => {
-		clearThings(true);
+		clearThings();
 		logoutButton.click();
 	}, 1 * 60 * 1000);
 }
@@ -54,7 +54,7 @@ function resetTimer()
 async function loadAttendanceList()
 {
 	if ( sectionSelect.value == "" || subjectSelect.value == "" ) {
-		clearThings(true);
+		clearThings();
 		return;
 	}
 	
@@ -71,7 +71,7 @@ async function loadAttendanceList()
 	if ( !studentAttendanceResult.ok ) { //< load attendance history if it couldn't find one.
 		studentAttendanceResult = await fetch(`${ url }/zAttendanceHistory/${ studentAttendanceDate.value }/${ sectionSelect.value }/${ subjectSelect.value }`);
 		if ( !studentAttendanceResult.ok ) { //< if again couldn't find one, then return
-			clearThings(false);
+			clearThings();
 			recordsList.innerHTML = `<tr><td style="width: 100%; text-align: center; font-size: 18px;">No attendance list yet</td></tr>`;
 			return;
 		}
@@ -306,7 +306,10 @@ setInterval(async () =>
 	loadSections();
 	loadAttendanceList();
 	
-	if ( QRBox.textContent.length > 0 || sectionSelect.value == "" || subjectSelect.value == "" ) return;
+	if ( sectionSelect.value == "" || subjectSelect.value == "" ) {
+		QRBox.innerText = "";
+		return;
+	}
 	
 	let encodedURL = encodeURIComponent(`https://amsys.wasmer.app/?sec=${ sectionSelect.value }&sub=${ subjectSelect.value }&dt=${ studentAttendanceDate.value }`);
 
