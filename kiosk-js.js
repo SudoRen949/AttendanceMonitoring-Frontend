@@ -8,6 +8,7 @@ console.log("PALITI KOG KAPE BAI! ;D");
 const QRBox = document.getElementById("qrBox");
 const pinInput = document.getElementById("pinInput");
 const pinKeypad = document.getElementById("pinKeypad");
+const facultyName = document.getElementById("user-name");
 const emailButton = document.getElementById("emailSend");
 const recordsList = document.getElementById("recordsList");
 const scheduleList = document.getElementById("scheduleList");
@@ -226,7 +227,7 @@ pinLoginForm.addEventListener("submit", async (e) =>
 		const data = await response.json();
 		document.getElementById("loginScreen").hidden = true;
 		document.getElementById("dashboard").hidden = false;
-		document.getElementById("user-name").innerText = data.teacher;
+		facultyName.innerText = data.teacher;
 		facultyEmail = data.email;
 	} catch (error) {
 		errorMessage.textContent = error.message || "Login failed. Please try again.";
@@ -315,7 +316,7 @@ setInterval(async () =>
 		return;
 	}
 	
-	let encodedURL = encodeURIComponent(`https://amsys.wasmer.app/?sec=${ sectionSelect.value }&sub=${ subjectSelect.value }&dt=${ studentAttendanceDate.value }`);
+	let encodedURL = encodeURIComponent(`https://amsys.wasmer.app/?sec=${ sectionSelect.value }&sub=${ subjectSelect.value }&date=${ studentAttendanceDate.value }&faculty=${ facultyName.textContent }`);
 
 	const qrGeneratorResponse = await fetch(`https://api.tinyqrc.com/v1/qr?data=${ encodedURL }`);
 	if ( !qrGeneratorResponse.ok ) return;
