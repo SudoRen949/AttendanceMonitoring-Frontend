@@ -174,9 +174,12 @@ async function loadSections()
 		schedule.forEach((sched, index) => {
 			if ( index == schedule.length - 1 ) return;
 			const scheduleData = sched.split(',');
+			let stopSearchingTheDay = false;
 			days.forEach((day, dayIndex) => {
-				if ( scheduleData[0] === day[0] || ( dayIndex == 3 && scheduleData[0] === days[3][0] + days[3][1] ) ) {
+				if ( stopSearchingTheDay ) return;
+				if ( scheduleData[0] == day[0] || scheduleData[0] == days[3][0] + days[3][1] ) {
 					scheduleTime += day;
+					stopSearchingTheDay = true;
 				}
 			});
 			const room = ( scheduleData[6] == "NULL" ) ? '' : `Room ${ scheduleData[6] }`;
