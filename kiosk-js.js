@@ -227,7 +227,7 @@ pinLoginForm.addEventListener("submit", async (e) =>
 		const data = await response.json();
 		document.getElementById("loginScreen").hidden = true;
 		document.getElementById("dashboard").hidden = false;
-		facultyName.innerText = data.teacher;
+		facultyName.innerText = data.teacher?.replaceAll('_',' ');
 		facultyEmail = data.email;
 	} catch (error) {
 		errorMessage.textContent = error.message || "Login failed. Please try again.";
